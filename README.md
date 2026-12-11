@@ -1,2 +1,2 @@
-# slide-template
-Template for [`remarkjs`](https://remarkjs.com/)-based slides deployed via GitHub Pages
+# latex-modules-poster
+Slides for the course on the LaTeX tikzposter package
