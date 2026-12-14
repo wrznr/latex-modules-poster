@@ -159,7 +159,7 @@ count: false
 `tikzposter` ships with built-in themes and color schemes:
 
 ```latex
-\usetheme{Default} % Alternatives: Rays, Basic, Simple, Envelope, Wave, Board, Autumn
+\usetheme{Default} % Alternatives: Rays, Basic, Simple ...
 \usecolorstyle[colorPalette=BlueGrayOrange]{Denmark}
 ```
 
@@ -178,58 +178,59 @@ Override colors directly using `xcolor`:
 
 ---
 
-class: part-slide
-count: false
+# Layout Themes
 
-# Layout Fine-Tuning & Pitfalls
-
----
-
-# Customizing the Title Area
-
-- `\settitle{...}` defines the header layout.
-- **Pitfall:** Wrapping content in `\vbox` shrinks the box width—making `\raggedleft` ineffective.
-- **Solution:** Use `\parbox{\titlewidth}{...}` inside `\makeatletter ... \makeatother`:
+- **Task:** Bundles a complete visual preset—combining a color style, background, title style, block style, innerblock style, and note style in a single command.
+- **Predefined Options:** `Default`, `Rays`, `Basic`, `Simple`, `Envelope`, `Wave`, `Board`, `Autumn`, `Desert`
+- **Selection & Custom Overrides:** Load a theme first, then override individual components afterwards:
 
 ```latex
-\makeatletter
-\settitle{
-  \parbox{\titlewidth}{
-    \raggedleft
-    \color{titlefgcolor} {\bfseries \Huge \@title \par}
-    \vspace*{1.5em}
-    {\huge \@author \par}
-  }
-}
-\makeatother
+\usetheme{Simple} % Sets Denmark colors + Minimal block style
+
+% Override individual parts of the loaded theme:
+\useblockstyle{Default}
+\usebackgroundstyle{VerticalGradation}
 ```
 
 ---
 
-# Aligning Graphics, Text & QR Codes
+# Color Styles (`\usecolorstyle`)
 
-- **Cropping images directly:**
-  ```latex
-  \includegraphics[trim=1cm 0cm 2cm 0cm, clip, width=8cm]{figure.jpg}
-  ```
-- **Vertical alignment (`adjustbox`):**
-  ```latex
-  \adjustbox{valign=c}{\includegraphics[width=4cm]{icon.pdf}}
-  ```
-- **Multi-column layouts inside blocks:** Use `tabularx` with `m{...}` columns to align text blocks next to full-height QR codes (`\usepackage{qrcode}`).
+* **Task:** Maps the three abstract palette colors (`colorOne`, `colorTwo`, `colorThree`) to semantic poster roles (`backgroundcolor`, `blocktitlebgcolor`, `blockframecolor`, `notebgcolor`, etc.).
+* **Predefined Options:** `Default`, `Australia`, `Britain`, `Sweden`, `Spain`, `Russia`, `Denmark`, `Germany`
+* **Selection & Custom Overrides:**
+
+```latex
+\usecolorstyle{Denmark} % Maps abstract swatches to specific UI elements
+
+% Fine-tune individual semantic color roles with xcolor:
+\definecolor{slubOrange}{HTML}{F68712}
+\colorlet{blocktitlefgcolor}{slubOrange}
+\colorlet{blockframecolor}{slubOrange}
+
+```
 
 ---
 
-# Fine Print & Link Styling Pitfalls
+# Color Palettes (`colorPalette`)
 
-1. **Line spacing in fine print:** Always end the paragraph (`\par`) **inside** the font-size group, otherwise LaTeX applies the large global line spacing:
-   ```latex
-   {\footnotesize Fine print and references spanning multiple lines.\par}
-   ```
-2. **Hyperlinks without boxes:** Pass options directly to `hyperref` instead of calling `\hypersetup` when using `svg`/`transparent`:
-   ```latex
-   \usepackage[hidelinks]{hyperref}
-   ```
+* **Task:** Defines the actual color values (swatches) stored in `colorOne`, `colorTwo`, and `colorThree`—decoupled from where they are used.
+* **Predefined Options (5):** `Default`, `BlueGrayOrange`, `GreenGrayViolet`, `PurpleGrayBlue`, `BrownBlueOrange`
+* **Selection & Custom Definition:**
+
+```latex
+% Combine any palette with any color style:
+\usecolorstyle[colorPalette=BlueGrayOrange]{Denmark}
+
+% Or define your own reusable palette:
+\definecolorpalette{SLUBPalette}{
+  \definecolor{colorOne}{HTML}{F68712}
+  \definecolor{colorTwo}{HTML}{545454}
+  \definecolor{colorThree}{HTML}{E5E5E5}
+}
+\usecolorstyle[colorPalette=SLUBPalette]{Denmark}
+
+```
 
 ---
 
