@@ -136,8 +136,8 @@ count: false
 # Structuring Content: Columns & Subcolumns
 
 - columns environment: Divides the poster canvas into vertical columns
-- **`\column{Width}`**: Sets the column width relative to \textwidth (e.g., 0.4 + 0.6 = 1.0)
-- **subcolumns / `\subcolumn{Width}`**: Splits an existing column into nested sub-columns
+- **`\column{Width}`**: Sets the column width relative to \textwidth
+- **`\subcolumn{Width}`**: Splits an existing column into nested sub-columns
 
 ```latex
 \begin{columns}
@@ -194,14 +194,14 @@ Override colors directly using `xcolor`:
 
 ---
 
-# Color Styles (`\usecolorstyle`)
+# Color Styles
 
 * **Task:** Maps the three abstract palette colors (`colorOne`, `colorTwo`, `colorThree`) to semantic poster roles (`backgroundcolor`, `blocktitlebgcolor`, `blockframecolor`, `notebgcolor`, etc.).
 * **Predefined Options:** `Default`, `Australia`, `Britain`, `Sweden`, `Spain`, `Russia`, `Denmark`, `Germany`
 * **Selection & Custom Overrides:**
 
 ```latex
-\usecolorstyle{Denmark} % Maps abstract swatches to specific UI elements
+\usecolorstyle{Denmark}
 
 % Fine-tune individual semantic color roles with xcolor:
 \definecolor{slubOrange}{HTML}{F68712}
