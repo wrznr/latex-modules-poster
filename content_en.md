@@ -114,26 +114,43 @@ count: false
 
 ---
 
-# Structuring Content: Columns & Blocks
+# Structuring Content: Block Elements
 
 - **`\block{Title}{Content}`**: Primary content container (leave `{Title}` empty for borderless/headerless boxes)
 - **`\innerblock{Title}{Content}`**: Nested sub-sections inside a block
-- **`\note{Content}`**: Sticky-note style callouts attached to blocks
+- **`\note{Content}`**: Sticky-note style callouts attached to a block
+
+```latex
+\block{Results}{
+  Main findings and overview text.
+  
+  \innerblock{Key Takeaway}{
+    Highlighted sub-section inside the main block.
+  }
+}
+\note[targetoffsetx=2cm, targetoffsety=-1cm]{Additional annotation}
+```
+
+---
+
+# Structuring Content: Columns & Subcolumns
+
+- columns environment: Divides the poster canvas into vertical columns
+- **`\column{Width}`**: Sets the column width relative to \textwidth (e.g., 0.4 + 0.6 = 1.0)
+- **subcolumns / `\subcolumn{Width}`**: Splits an existing column into nested sub-columns
 
 ```latex
 \begin{columns}
   \column{0.4}
     \block{Methods}{...}
   \column{0.6}
-    \block{Results}{...}
+    \block{Discussion}{...}
     \begin{subcolumns}
       \subcolumn{0.5} \block{Part A}{...}
       \subcolumn{0.5} \block{Part B}{...}
     \end{subcolumns}
 \end{columns}
 ```
-
-*Note: Column widths are relative to `\textwidth` (e.g., `0.4` + `0.6` = `1.0`).*
 
 ---
 
