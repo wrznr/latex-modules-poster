@@ -212,7 +212,7 @@ Override colors directly using `xcolor`:
 
 ---
 
-# Color Palettes (`colorPalette`)
+# Color Palettes
 
 * **Task:** Defines the actual color values (swatches) stored in `colorOne`, `colorTwo`, and `colorThree`—decoupled from where they are used.
 * **Predefined Options (5):** `Default`, `BlueGrayOrange`, `GreenGrayViolet`, `PurpleGrayBlue`, `BrownBlueOrange`
